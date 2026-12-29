@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>mobile grid check</title>
+<style>
+html,body{margin:0;background:#ddd}
+#stage{position:relative;width:var(--w,360px);height:100vh;overflow:hidden}
+iframe{width:var(--w,360px);height:6000px;border:0;display:block;position:absolute;top:calc(-1px * var(--y,0));left:0}
+</style></head>
+<body>
+<div id="stage"><iframe id="f"></iframe></div>
+<script>
+var p=new URLSearchParams(location.search);
+var w=p.get('w')||'360';
+var y=p.get('y')||'0';
+var u=p.get('u')||'https://giri2.tistory.com/';
+document.documentElement.style.setProperty('--w',w+'px');
+document.documentElement.style.setProperty('--y',y);
+document.getElementById('f').src=u;
+</script>
+</body></html>
